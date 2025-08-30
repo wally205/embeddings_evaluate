@@ -59,10 +59,10 @@ def export_simple_comparison_csv(embedding_path, vietnamese_benchmark_path, outp
     if output_csv_path is None:
         output_csv_path = "vietnamese_similarity_scaled_comparison.csv"
     
-    print(f"📊 Exporting scaled comparison to: {output_csv_path}")
+    print(f" Exporting scaled comparison to: {output_csv_path}")
     comparison_df.to_csv(output_csv_path, index=False, encoding='utf-8')
 
-    print(f"\n📝 Preview of comparison data:")
+    print(f"\n Preview of comparison data:")
     print(comparison_df.head(10).to_string(index=False, float_format='{:.4f}'.format))
     
     valid_pairs = comparison_df[comparison_df['embedding_similarity'].notna()]
@@ -124,8 +124,8 @@ if __name__ == "__main__":
     vietnamese_benchmark_file = r"F:\embedding_eval\visim400_benchmark.csv" 
     output_csv = r"F:\embedding_eval\similarity_comparison_pretrained.csv"
     
-    print("🔄 Scaling benchmark from 0-6 to [-1,1] range")
-    print("📏 Embedding similarity in [-1,1] range")
+    print(" Scaling benchmark from 0-6 to [-1,1] range")
+    print(" Embedding similarity in [-1,1] range")
     
     comparison_df = export_simple_comparison_csv(
         embedding_file, 
