@@ -28,7 +28,8 @@ def test_word_pair(word1, word2):
     vec2_reshaped = vec2.reshape(1, -1)
     cos_sim = cosine_similarity(vec1_reshaped, vec2_reshaped)[0][0]
     
-    scaled_sim = cos_sim * 6
+    # Scale cosine similarity from [-1, 1] to [0, 6]
+    scaled_sim = (cos_sim + 1) * 3
     
     dot_product = np.dot(vec1, vec2)
     norm1 = np.linalg.norm(vec1)

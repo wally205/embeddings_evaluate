@@ -19,8 +19,8 @@ def calculate_embedding_similarity(word1, word2, embeddings):
 
 
 def scale_benchmark_to_cosine_range(score, max_score=6.0):
-    normalized = score / max_score  # 0-6 → 0-1
-    scaled = normalized * 2 - 1     # 0-1 → -1 to 1
+    normalized = score / max_score  # 0-6 → -1 to 1
+    scaled = normalized * 2 - 1     
     return scaled
 
 
